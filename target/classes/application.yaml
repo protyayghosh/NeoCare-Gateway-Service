@@ -1,0 +1,41 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origin-patterns:
+                  - "http://localhost:*"
+                  - "http://127.0.0.1:*"
+                allowed-methods: "*"
+                allowed-headers: "*"
+                allow-credentials: true
+
+# Downstream service locations (overridden per-environment, e.g. docker-compose).
+gateway:
+  uri:
+    auth: ${AUTH_URI:http://localhost:8080}
+    baby: ${BABY_URI:http://localhost:8082}
+    vaccination: ${VACCINATION_URI:http://localhost:8083}
+    visit: ${VISIT_URI:http://localhost:8084}
+    analysis: ${ANALYSIS_URI:http://localhost:8085}
+
+jwt:
+  secret: ${JWT_SECRET:ThisISVerypecialKeyFormYJWTtokenWhere1AmUsingItinNEO}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  level:
+    org.springframework.cloud.gateway: info

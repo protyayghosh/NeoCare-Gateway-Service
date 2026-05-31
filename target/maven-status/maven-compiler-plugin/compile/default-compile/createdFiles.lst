@@ -1,0 +1,4 @@
+neoCare/gateway/jwt/JwtUtil.class
+neoCare/gateway/config/RouteConfig.class
+neoCare/gateway/filter/AuthFilter.class
+neoCare/gateway/ApiGatewayApplication.class
